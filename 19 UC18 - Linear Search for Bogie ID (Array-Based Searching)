@@ -1,0 +1,48 @@
+import java.util.Scanner;
+
+public class TrainConsistManagementApp {
+
+    // Method to perform Linear Search
+    public static boolean searchBogie(String[] bogieIds, String key) {
+
+        // Traverse the array sequentially
+        for (int i = 0; i < bogieIds.length; i++) {
+
+            // Compare using equals()
+            if (bogieIds[i].equals(key)) {
+                return true; // Found → stop immediately
+            }
+        }
+
+        return false; // Not found
+    }
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter number of bogies: ");
+        int n = sc.nextInt();
+        sc.nextLine(); // consume newline
+
+        String[] bogieIds = new String[n];
+
+        System.out.println("Enter bogie IDs:");
+        for (int i = 0; i < n; i++) {
+            bogieIds[i] = sc.nextLine();
+        }
+
+        System.out.print("\nEnter bogie ID to search: ");
+        String key = sc.nextLine();
+
+        boolean result = searchBogie(bogieIds, key);
+
+        if (result) {
+            System.out.println("Bogie ID " + key + " FOUND");
+        } else {
+            System.out.println("Bogie ID " + key + " NOT FOUND");
+        }
+
+        sc.close();
+    }
+}
